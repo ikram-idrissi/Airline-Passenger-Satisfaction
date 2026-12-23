@@ -1,0 +1,66 @@
+/* Airline Passenger Satisfaction — single stylesheet for widgets and results. */
+:root {
+  --burgundy: #9f1239;
+  --raspberry: #be123c;
+  --section-rose: #e9a3b5;
+  --soft-rose: #fce7ef;
+  --page: #fff8fa;
+  --ink: #292124;
+  --muted: #62545a;
+  --white: #ffffff;
+  --outline: #b94b69;
+}
+[data-testid="stApp"], [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+  background: var(--page) !important;
+  color: var(--ink) !important;
+}
+[data-testid="stHeader"], [data-testid="stSidebar"] { display: none; }
+.block-container { max-width: 1370px; padding: 0 1rem 2.5rem !important; }
+.airline-subtitle { text-align: center; color: var(--burgundy); font-size: 1.45rem; font-weight: 750; margin: 1rem 0 1.25rem; }
+.field-name { font-size: .93rem; font-weight: 650; color: var(--ink); line-height: 1.3; }
+.section-title { background: var(--section-rose); color: #64102d; padding: .5rem .9rem; border-radius: 7px; font-size: 1.3rem; font-weight: 750; margin: .15rem 0 .65rem; }
+.subtle-separator { height: 1px; background: var(--outline); margin: 1rem 0; }
+.st-key-passenger_form { border: 1.5px solid var(--burgundy); border-radius: 13px; padding: 14px 16px 17px; background: var(--white); }
+[data-testid="stWidgetLabel"] p, .st-key-passenger_form label p { font-size: .93rem; font-weight: 650; color: var(--ink) !important; }
+[data-testid="stVerticalBlock"] { gap: .4rem; }
+/* Explicit palette for Base Web widget surfaces, even when a dark preference is saved. */
+[data-baseweb="select"] > div,
+[data-baseweb="input"], [data-baseweb="base-input"],
+[data-testid="stNumberInput"] input, [data-testid="stTextInput"] input,
+[data-testid="stSelectbox"] input {
+  background: var(--white) !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  border-radius: 6px;
+}
+[data-baseweb="select"] > div, [data-baseweb="input"] { border-color: var(--outline) !important; }
+[data-baseweb="select"] span, [data-baseweb="select"] div, [data-baseweb="select"] input { color: var(--ink) !important; }
+[data-baseweb="select"] svg { color: var(--burgundy) !important; fill: var(--burgundy) !important; }
+[data-baseweb="select"] > div:focus-within, [data-baseweb="input"]:focus-within { outline: 2px solid var(--raspberry); outline-offset: 1px; }
+[data-testid="stNumberInput"] button { background: var(--soft-rose) !important; color: var(--burgundy) !important; border-color: var(--outline) !important; }
+[data-testid="stNumberInput"] button:hover:not(:disabled) { background: var(--section-rose) !important; color: var(--burgundy) !important; }
+[data-testid="stNumberInput"] button:disabled { background: #f8eff2 !important; color: #8c606d !important; }
+[data-testid="stNumberInput"] button svg { color: inherit !important; fill: currentColor !important; }
+[data-baseweb="popover"], [data-baseweb="menu"], [role="listbox"] { background: var(--white) !important; color: var(--ink) !important; }
+[role="option"] { background: var(--white) !important; color: var(--ink) !important; }
+[role="option"]:hover, [role="option"][aria-selected="true"] { background: var(--soft-rose) !important; color: var(--burgundy) !important; }
+.st-key-predict_button { width: 100% !important; }
+.st-key-passenger_form [data-testid="stButton"] { display: flex; width: 100% !important; justify-content: center; margin: 1.1rem auto .7rem; }
+.st-key-passenger_form [data-testid="stButton"] button { min-width: 300px; width: 36%; background: var(--burgundy) !important; color: var(--white) !important; border: 1px solid var(--burgundy); border-radius: 9px; font-size: 1.15rem; font-weight: 750; padding: .65rem 1rem; transition: background .15s, box-shadow .15s; }
+.st-key-passenger_form [data-testid="stButton"] button p { color: var(--white) !important; }
+.st-key-passenger_form [data-testid="stButton"] button:hover { background: var(--raspberry) !important; box-shadow: 0 3px 10px #9f123933; border-color: var(--raspberry); }
+.st-key-passenger_form [data-testid="stButton"] button:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+.result-placeholder { border: 1.5px solid var(--outline); border-radius: 8px; padding: .8rem 1rem; text-align: center; color: var(--muted); background: var(--soft-rose); font-size: 1.05rem; }
+.result-positive { background: #edf9ef; color: #17562a; border-color: #27683b; }
+.result-negative { background: #fce7ef; color: #831436; border-color: var(--burgundy); }
+.result-note, .small-note { color: var(--muted); font-size: .82rem; line-height: 1.4; margin: .35rem 0; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--muted) !important; }
+[data-testid="stAlert"] { border-radius: 8px; }
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p { color: inherit !important; }
+@media (max-width: 760px) {
+  .block-container { padding: 0 .65rem 1.5rem !important; }
+  .st-key-passenger_form { padding: 10px; }
+  .airline-subtitle { font-size: 1.1rem; }
+  .section-title { font-size: 1.08rem; }
+  .st-key-passenger_form [data-testid="stButton"] button { min-width: 0; width: 100%; }
+}

@@ -1,0 +1,6 @@
+model,params,accuracy,precision,recall,f1,f1_train
+Logistic Regression,"{""zero_as_na"": true, ""C"": 10.0, ""max_iter"": 1000}",0.9047453569635894,0.8915317893230796,0.8882751247327156,0.8899004775293435,0.8881784386617101
+Decision Tree,"{""zero_as_na"": false, ""criterion"": ""entropy"", ""min_samples_split"": 20, ""min_samples_leaf"": 5}",0.9503841847175567,0.9454154342565205,0.9397719173200285,0.9425852285420669,0.9686323713927227
+Random Forest,"{""zero_as_na"": true, ""n_estimators"": 300, ""max_depth"": 30, ""min_samples_split"": 5, ""min_samples_leaf"": 1, ""max_features"": 0.5}",0.9650179543611722,0.9742599742599742,0.9442266571632216,0.9590082345489096,0.9969481785836571
+K-Nearest Neighbors,"{""zero_as_na"": true, ""n_neighbors"": 11, ""weights"": ""distance"", ""p"": 1}",0.9380671068381019,0.9460311572700296,0.9089451176051319,0.9271174118502363,1.0
+Reference (before),"{""n_estimators"": 300, ""max_depth"": 30, ""min_samples_split"": 5, ""min_samples_leaf"": 1, ""max_features"": 0.7}",0.9641298891849106,0.9727247681146111,0.9436920883820384,0.9579885135440691,0.9975154355426616

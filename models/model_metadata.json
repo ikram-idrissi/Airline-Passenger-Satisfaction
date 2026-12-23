@@ -1,0 +1,91 @@
+{
+  "family": "Random Forest",
+  "params": {
+    "zero_as_na": true,
+    "n_estimators": 300,
+    "max_depth": 30,
+    "min_samples_split": 5,
+    "min_samples_leaf": 1,
+    "max_features": 0.5
+  },
+  "selection": {
+    "best_candidate": "Random Forest",
+    "best_candidate_params": {
+      "zero_as_na": true,
+      "n_estimators": 300,
+      "max_depth": 30,
+      "min_samples_split": 5,
+      "min_samples_leaf": 1,
+      "max_features": 0.5
+    },
+    "f1_gain_on_validation": 0.0010197210048404903,
+    "mcnemar": {
+      "only_candidate_correct": 72,
+      "only_reference_correct": 49,
+      "p_value": 0.045051739725735895
+    },
+    "reference_replaced": true
+  },
+  "classes": {
+    "0": "neutral or dissatisfied",
+    "1": "satisfied"
+  },
+  "raw_columns": [
+    "Age",
+    "Flight Distance",
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Inflight service",
+    "Cleanliness",
+    "Departure Delay in Minutes",
+    "Arrival Delay in Minutes",
+    "Gender",
+    "Customer Type",
+    "Type of Travel",
+    "Class"
+  ],
+  "feature_order": [
+    "Age",
+    "Flight Distance",
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Inflight service",
+    "Cleanliness",
+    "Departure Delay in Minutes",
+    "Arrival Delay in Minutes",
+    "Gender_Male",
+    "Customer Type_disloyal Customer",
+    "Type of Travel_Personal Travel",
+    "Class_Eco",
+    "Class_Eco Plus"
+  ],
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.5.3",
+  "trained_at": "2026-12-22T22:25:51+00:00",
+  "model_sha256": "20529917a8fcd0c2b472fe1a312c4111ea17ea64342b15800ee469a4792de0e5",
+  "data_sha256": {
+    "train": "2c28768f57e236d87cae2fb1fccd7eb4482f8de8b474be82f68dfec39f7fbc26",
+    "validation": "39cbe9fcab125736362daa1f1e38e48465caff1a576d8511722bce1b27328d8b",
+    "test": "563745bfa1acefed3824c0f03754161a5a1a8a7f5874dc99d787a904881ddce8"
+  }
+}

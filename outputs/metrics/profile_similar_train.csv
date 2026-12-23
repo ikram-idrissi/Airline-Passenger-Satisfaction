@@ -1,0 +1,5 @@
+similar_passengers,count,actually_satisfied,actual_rate,predicted_satisfied,accuracy
+same type of travel,24115,2471,0.10246734397677794,2465,0.9997511922040224
++ same wifi rating,3821,1004,0.2627584401989008,998,0.9984297304370584
++ all 14 ratings are 4 or 5,39,10,0.2564102564102564,8,0.9487179487179487
+"+ same wifi, class and customer type",277,87,0.3140794223826715,87,1.0

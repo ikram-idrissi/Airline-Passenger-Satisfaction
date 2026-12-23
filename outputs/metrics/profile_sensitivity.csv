@@ -1,0 +1,108 @@
+field,value,is_current_value,predicted_class,model_score_satisfied
+Gender,Female,True,neutral or dissatisfied,0.2849629629629631
+Gender,Male,False,neutral or dissatisfied,0.29144179894179906
+Customer Type,Loyal Customer,True,neutral or dissatisfied,0.2849629629629631
+Customer Type,disloyal Customer,False,neutral or dissatisfied,0.3601296296296298
+Type of Travel,Business travel,False,satisfied,0.995
+Type of Travel,Personal Travel,True,neutral or dissatisfied,0.2849629629629631
+Class,Business,True,neutral or dissatisfied,0.2849629629629631
+Class,Eco,False,neutral or dissatisfied,0.3210887968714055
+Class,Eco Plus,False,neutral or dissatisfied,0.24916931216931218
+Inflight wifi service,0,False,satisfied,0.6710555555555555
+Inflight wifi service,1,False,neutral or dissatisfied,0.08366666666666667
+Inflight wifi service,2,False,neutral or dissatisfied,0.08366666666666667
+Inflight wifi service,3,False,neutral or dissatisfied,0.09033333333333333
+Inflight wifi service,4,True,neutral or dissatisfied,0.2849629629629631
+Inflight wifi service,5,False,satisfied,0.9966666666666667
+Departure/Arrival time convenient,0,False,neutral or dissatisfied,0.3177050264550265
+Departure/Arrival time convenient,1,False,neutral or dissatisfied,0.35289947089947094
+Departure/Arrival time convenient,2,False,neutral or dissatisfied,0.3188439153439154
+Departure/Arrival time convenient,3,False,neutral or dissatisfied,0.2945105820105821
+Departure/Arrival time convenient,4,False,neutral or dissatisfied,0.28582010582010586
+Departure/Arrival time convenient,5,True,neutral or dissatisfied,0.2849629629629631
+Ease of Online booking,0,False,neutral or dissatisfied,0.3026866096866097
+Ease of Online booking,1,False,neutral or dissatisfied,0.3200563973063973
+Ease of Online booking,2,False,neutral or dissatisfied,0.30748771598771596
+Ease of Online booking,3,False,neutral or dissatisfied,0.2595490435490436
+Ease of Online booking,4,False,neutral or dissatisfied,0.25412840862840863
+Ease of Online booking,5,True,neutral or dissatisfied,0.2849629629629631
+Gate location,0,False,neutral or dissatisfied,0.28524338624338635
+Gate location,1,False,neutral or dissatisfied,0.3401243386243387
+Gate location,2,False,neutral or dissatisfied,0.33884656084656095
+Gate location,3,False,neutral or dissatisfied,0.28524338624338635
+Gate location,4,True,neutral or dissatisfied,0.2849629629629631
+Gate location,5,False,neutral or dissatisfied,0.2781296296296297
+Food and drink,0,False,neutral or dissatisfied,0.3081018518518519
+Food and drink,1,False,neutral or dissatisfied,0.32134788359788363
+Food and drink,2,False,neutral or dissatisfied,0.30412566137566144
+Food and drink,3,False,neutral or dissatisfied,0.3081018518518519
+Food and drink,4,True,neutral or dissatisfied,0.2849629629629631
+Food and drink,5,False,neutral or dissatisfied,0.30687566137566147
+Online boarding,0,False,neutral or dissatisfied,0.2942288359788361
+Online boarding,1,False,neutral or dissatisfied,0.4346071428571428
+Online boarding,2,False,neutral or dissatisfied,0.39516269841269847
+Online boarding,3,False,neutral or dissatisfied,0.36093121693121694
+Online boarding,4,False,neutral or dissatisfied,0.27420105820105833
+Online boarding,5,True,neutral or dissatisfied,0.2849629629629631
+Seat comfort,0,False,neutral or dissatisfied,0.2849629629629631
+Seat comfort,1,False,neutral or dissatisfied,0.2859925444925446
+Seat comfort,2,False,neutral or dissatisfied,0.3071592111592112
+Seat comfort,3,False,neutral or dissatisfied,0.3016909571909573
+Seat comfort,4,True,neutral or dissatisfied,0.2849629629629631
+Seat comfort,5,False,neutral or dissatisfied,0.31167724867724883
+Inflight entertainment,0,False,neutral or dissatisfied,0.2849629629629631
+Inflight entertainment,1,False,neutral or dissatisfied,0.33854100529100534
+Inflight entertainment,2,False,neutral or dissatisfied,0.31781878306878314
+Inflight entertainment,3,False,neutral or dissatisfied,0.31977645502645513
+Inflight entertainment,4,True,neutral or dissatisfied,0.2849629629629631
+Inflight entertainment,5,False,neutral or dissatisfied,0.3055423280423281
+On-board service,0,False,neutral or dissatisfied,0.275962962962963
+On-board service,1,False,neutral or dissatisfied,0.27994167869167874
+On-board service,2,False,neutral or dissatisfied,0.28177501202501204
+On-board service,3,False,neutral or dissatisfied,0.28741390091390095
+On-board service,4,False,neutral or dissatisfied,0.275962962962963
+On-board service,5,True,neutral or dissatisfied,0.2849629629629631
+Leg room service,0,False,neutral or dissatisfied,0.30004629629629637
+Leg room service,1,False,neutral or dissatisfied,0.29582671957671963
+Leg room service,2,False,neutral or dissatisfied,0.271410052910053
+Leg room service,3,False,neutral or dissatisfied,0.2834338624338625
+Leg room service,4,True,neutral or dissatisfied,0.2849629629629631
+Leg room service,5,False,neutral or dissatisfied,0.31989153439153434
+Baggage handling,0,False,neutral or dissatisfied,0.276861952861953
+Baggage handling,1,False,neutral or dissatisfied,0.2933333333333334
+Baggage handling,2,False,neutral or dissatisfied,0.2645656565656566
+Baggage handling,3,False,neutral or dissatisfied,0.26428787878787885
+Baggage handling,4,False,neutral or dissatisfied,0.276861952861953
+Baggage handling,5,True,neutral or dissatisfied,0.2849629629629631
+Checkin service,0,False,neutral or dissatisfied,0.25353439153439156
+Checkin service,1,False,neutral or dissatisfied,0.3636455026455027
+Checkin service,2,False,neutral or dissatisfied,0.33475661375661386
+Checkin service,3,False,neutral or dissatisfied,0.25353439153439156
+Checkin service,4,False,neutral or dissatisfied,0.25454232804232807
+Checkin service,5,True,neutral or dissatisfied,0.2849629629629631
+Inflight service,0,False,neutral or dissatisfied,0.25760582010582017
+Inflight service,1,False,neutral or dissatisfied,0.3080740740740742
+Inflight service,2,False,neutral or dissatisfied,0.2844259259259261
+Inflight service,3,False,neutral or dissatisfied,0.25956878306878317
+Inflight service,4,False,neutral or dissatisfied,0.25760582010582017
+Inflight service,5,True,neutral or dissatisfied,0.2849629629629631
+Cleanliness,0,False,neutral or dissatisfied,0.26525132275132285
+Cleanliness,1,False,neutral or dissatisfied,0.3105568783068785
+Cleanliness,2,False,neutral or dissatisfied,0.27170370370370384
+Cleanliness,3,False,neutral or dissatisfied,0.26525132275132285
+Cleanliness,4,False,neutral or dissatisfied,0.2547195767195768
+Cleanliness,5,True,neutral or dissatisfied,0.2849629629629631
+Age,20,True,neutral or dissatisfied,0.2849629629629631
+Age,35,False,neutral or dissatisfied,0.340410052910053
+Age,50,False,neutral or dissatisfied,0.3007116402116402
+Age,65,False,neutral or dissatisfied,0.3017936507936508
+Flight Distance,200,False,neutral or dissatisfied,0.3304722222222223
+Flight Distance,800,True,neutral or dissatisfied,0.2849629629629631
+Flight Distance,2000,False,neutral or dissatisfied,0.2835489417989419
+Flight Distance,4000,False,neutral or dissatisfied,0.34485846560846567
+Departure Delay in Minutes,0,True,neutral or dissatisfied,0.2849629629629631
+Departure Delay in Minutes,15,False,neutral or dissatisfied,0.4102394179894181
+Departure Delay in Minutes,60,False,neutral or dissatisfied,0.37758994708994725
+Arrival Delay in Minutes,0,True,neutral or dissatisfied,0.2849629629629631
+Arrival Delay in Minutes,15,False,neutral or dissatisfied,0.2311309523809524
+Arrival Delay in Minutes,60,False,neutral or dissatisfied,0.22280952380952382

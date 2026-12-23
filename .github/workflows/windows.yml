@@ -1,0 +1,22 @@
+# Runs the README commands on Windows at each push.
+name: Windows
+on: [push, workflow_dispatch]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: py -3.14 -m venv .venv
+      - run: .venv\Scripts\python.exe -m pip install -r requirements.txt
+      - run: .venv\Scripts\python.exe -m pytest
+      - run: .venv\Scripts\python.exe predict.py
+      - name: Start the application
+        run: |
+          $app = Start-Process .venv\Scripts\python.exe "app/launch.py --server.headless=true" -PassThru
+          Start-Sleep 20
+          (Invoke-WebRequest http://localhost:8501/_stcore/health -UseBasicParsing).StatusCode
+          Stop-Process $app

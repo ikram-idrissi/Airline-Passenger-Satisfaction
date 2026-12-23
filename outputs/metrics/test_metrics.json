@@ -1,0 +1,22 @@
+{
+  "accuracy": 0.9635422701116132,
+  "precision": 0.972779239633427,
+  "recall": 0.9433347998240211,
+  "f1": 0.9578307870990798,
+  "passengers": 25893,
+  "true_negatives": 14228,
+  "false_positives": 300,
+  "false_negatives": 644,
+  "true_positives": 10721,
+  "reference": {
+    "accuracy": 0.963078824392693,
+    "precision": 0.9722348244260957,
+    "recall": 0.9428068631764188,
+    "f1": 0.9572947377825427,
+    "mcnemar": {
+      "only_candidate_correct": 70,
+      "only_reference_correct": 58,
+      "p_value": 0.33093582894221385
+    }
+  }
+}

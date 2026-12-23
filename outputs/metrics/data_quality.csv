@@ -1,0 +1,5 @@
+split,rows,missing_values,invalid_values,duplicate_ids,duplicate_passengers,all_ratings_zero,satisfied_rate
+train,77695,0,0,0,0,0,0.43339983267906557
+validation,25899,0,0,0,0,0,0.43337580601567627
+test,25893,0,0,0,0,0,0.4389217162939791
+all together,129487,0,0,0,0,0,0.43449921613752734

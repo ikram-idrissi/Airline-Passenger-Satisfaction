@@ -1,0 +1,154 @@
+# Single configuration file. Every path is relative to the project root.
+paths:
+  train: data/train_final.xlsx
+  validation: data/validation.xlsx
+  test: data/test_nettoye.xlsx
+  model: models/selected_model.joblib
+  metadata: models/model_metadata.json
+  metrics: outputs/metrics
+  figures: outputs/figures
+
+random_state: 42
+n_jobs: 3          # parallel cross-validation folds during training
+
+data:
+  target: satisfaction
+  positive_label: satisfied
+  negative_label: neutral or dissatisfied
+  identifiers: ["Unnamed: 0", id]      # never used as predictors
+  # Allowed values; the first level of each category is the one-hot reference.
+  categories:
+    Gender: [Female, Male]
+    Customer Type: [Loyal Customer, disloyal Customer]
+    Type of Travel: [Business travel, Personal Travel]
+    Class: [Business, Eco, Eco Plus]
+  continuous:                          # accepted range [min, max]
+    Age: [7, 100]
+    Flight Distance: [1, 100000]
+    Departure Delay in Minutes: [0, 100000]
+    Arrival Delay in Minutes: [0, 100000]
+  ratings:                             # 0 = not applicable, 1 = poor, 5 = excellent
+    - Inflight wifi service
+    - Departure/Arrival time convenient
+    - Ease of Online booking
+    - Gate location
+    - Food and drink
+    - Online boarding
+    - Seat comfort
+    - Inflight entertainment
+    - On-board service
+    - Leg room service
+    - Baggage handling
+    - Checkin service
+    - Inflight service
+    - Cleanliness
+  # Exact order of the 23 encoded features.
+  feature_order:
+    - Age
+    - Flight Distance
+    - Inflight wifi service
+    - Departure/Arrival time convenient
+    - Ease of Online booking
+    - Gate location
+    - Food and drink
+    - Online boarding
+    - Seat comfort
+    - Inflight entertainment
+    - On-board service
+    - Leg room service
+    - Baggage handling
+    - Checkin service
+    - Inflight service
+    - Cleanliness
+    - Departure Delay in Minutes
+    - Arrival Delay in Minutes
+    - Gender_Male
+    - Customer Type_disloyal Customer
+    - Type of Travel_Personal Travel
+    - Class_Eco
+    - Class_Eco Plus
+
+training:
+  cv_folds: 3
+  selection_metric: f1
+  # A new model replaces the reference only if it is better on Validation AND the
+  # exact McNemar test on their disagreements is below this threshold.
+  significance: 0.05
+  reference:                           # model used by the project before this version
+    family: Random Forest
+    params: {n_estimators: 300, max_depth: 30, min_samples_split: 5, min_samples_leaf: 1, max_features: 0.7}
+  # zero_as_na: true replaces a 0 rating by the Train median of the real ratings
+  # and adds a "not applicable" indicator; false keeps 0 as its own value.
+  families:
+    Logistic Regression:
+      scale: true
+      candidates:
+        - {zero_as_na: false, C: 1.0, max_iter: 1000}
+        - {zero_as_na: true, C: 0.1, max_iter: 1000}
+        - {zero_as_na: true, C: 1.0, max_iter: 1000}
+        - {zero_as_na: true, C: 10.0, max_iter: 1000}
+        - {zero_as_na: true, C: 1.0, max_iter: 1000, class_weight: balanced}
+    Decision Tree:
+      scale: false
+      candidates:
+        - {zero_as_na: false, min_samples_split: 20, min_samples_leaf: 5}
+        - {zero_as_na: true, min_samples_split: 20, min_samples_leaf: 5}
+        - {zero_as_na: false, min_samples_split: 20, min_samples_leaf: 5, class_weight: balanced}
+        - {zero_as_na: false, min_samples_leaf: 10, max_depth: 20}
+        - {zero_as_na: false, criterion: entropy, min_samples_split: 20, min_samples_leaf: 5}
+        - {zero_as_na: false}
+    Random Forest:
+      scale: false
+      candidates:
+        - {zero_as_na: false, n_estimators: 300, max_depth: 30, min_samples_split: 5, min_samples_leaf: 1, max_features: 0.7}
+        - {zero_as_na: true, n_estimators: 300, max_depth: 30, min_samples_split: 5, min_samples_leaf: 1, max_features: 0.7}
+        - {zero_as_na: false, n_estimators: 300, max_depth: 30, min_samples_split: 5, min_samples_leaf: 1, max_features: 0.7, class_weight: balanced}
+        - {zero_as_na: false, n_estimators: 300, max_depth: 30, min_samples_split: 5, min_samples_leaf: 1, max_features: 0.5}
+        - {zero_as_na: true, n_estimators: 300, max_depth: 30, min_samples_split: 5, min_samples_leaf: 1, max_features: 0.5}
+        - {zero_as_na: false, n_estimators: 300, max_depth: 30, min_samples_split: 5, min_samples_leaf: 3, max_features: 0.7}
+        - {zero_as_na: false, n_estimators: 300, max_features: sqrt}
+    K-Nearest Neighbors:
+      scale: true
+      candidates:
+        - {zero_as_na: false, n_neighbors: 7, weights: distance, p: 1}
+        - {zero_as_na: true, n_neighbors: 7, weights: distance, p: 1}
+        - {zero_as_na: true, n_neighbors: 11, weights: distance, p: 1}
+        - {zero_as_na: true, n_neighbors: 7, weights: uniform, p: 2}
+
+# Settings of the diagnostics; none of them influences the final model.
+analysis:
+  l1_strength: 0.03                    # C of the sparse logistic regression
+  permutation_repeats: 3
+  stability_seeds: [1, 2, 3, 4]        # refits of the final and reference models
+  learning_curve_sizes: [0.1, 0.3, 0.6, 1.0]
+  # Models trained only on passengers sharing the profile's travel type and wifi.
+  segment_models:
+    Logistic Regression: {zero_as_na: true, max_iter: 1000}
+    Decision Tree: {min_samples_leaf: 50}
+    Random Forest: {n_estimators: 300, min_samples_leaf: 5}
+    K-Nearest Neighbors: {zero_as_na: true, n_neighbors: 51}
+
+# Profile reported as problematic in the application; analysed after training.
+reported_profile:
+  Gender: Female
+  Age: 20
+  Customer Type: Loyal Customer
+  Type of Travel: Personal Travel
+  Class: Business
+  Flight Distance: 800
+  Departure Delay in Minutes: 0
+  Arrival Delay in Minutes: 0
+  Inflight wifi service: 4
+  Departure/Arrival time convenient: 5
+  Ease of Online booking: 5
+  Gate location: 4
+  Food and drink: 4
+  Online boarding: 5
+  Seat comfort: 4
+  Inflight entertainment: 4
+  On-board service: 5
+  Leg room service: 4
+  Baggage handling: 5
+  Checkin service: 5
+  Inflight service: 5
+  Cleanliness: 5
